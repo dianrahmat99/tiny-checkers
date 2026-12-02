@@ -15,9 +15,9 @@ for q in range(32):
  v-=f in(0,7)
  v+=a==0 and(8 if f in(2,6) else 4 if f==4 else 0)
  M[q]=v;K[q]=3*(min(f,7-f)+min(a,7-a))-6
-F="abcdefgh";N=[F[(q&3)*2+((q>>2)&1)]+str(q//4+1)for q in range(32)]
-CW=[0xF0000000,15]
-T={};D={};Y={};O=[0];L=12000;E=100000
+N=[chr(97+(q&3)*2+((q>>2)&1))+str(q//4+1)for q in range(32)]
+CW=[15<<28,15]
+T={};D={};Y={};O=[0];L=14000;E=100000
 class B(Exception):pass
 def H(q0,q,g,a,e,o,v,t,C,p,z):
  n=0
@@ -30,16 +30,13 @@ def H(q0,q,g,a,e,o,v,t,C,p,z):
   if not g and(C>>l)&1:z.append((p+(l,),u))
   else:H(q0,l,g,a,e,o&~(1<<y),v&~(1<<y),u,C,p+(l,),z)
  if not n and t:z.append((p,t))
-def I(u,k,F):
- m=u
- while m:
-  q=m&-m;m&=m-1;q=q.bit_length()-1;g=(k>>q)&1
-  yield q,g,0 if g else F,3 if g else F+1
 def G(b,w,k,s):
- u,v=(b,w)if s==0 else(w,b);o=u|v;C=CW[s];F=s+s;z=[]
- for q,g,a,e in I(u,k,F):H(q,q,g,a,e,o&~(1<<q),v,0,C,(q,),z)
+ u,v=(b,w)if s==0 else(w,b);o=u|v;C=CW[s];F=s+s;z=[];m=u;L=[]
+ while m:
+  q=m&-m;m&=m-1;q=q.bit_length()-1;g=(k>>q)&1;L.append((q,g,0 if g else F,3 if g else F+1))
+ for q,g,a,e in L:H(q,q,g,a,e,o&~(1<<q),v,0,C,(q,),z)
  if z:return z,1
- for q,g,a,e in I(u,k,F):
+ for q,g,a,e in L:
   for d in range(a,e+1):
    t=S[q*4+d]
    if t>=0 and not(o>>t)&1:z.append(((q,t),0))
@@ -55,7 +52,7 @@ def V(b,w,k,s):
  for m,x in((b,1),(w,-1)):
   while m:
    q=m&-m;m&=m-1;q=q.bit_length()-1;n+=1;j=q if x>0 else 31-q
-   if(k>>q)&1:a+=130*x;e+=K[j]*x
+   if(k>>q)&1:a+=150*x;e+=K[j]*x
    else:a+=100*x;e+=M[j]*x
  y=a+e+int(a*(24-n)/96)
  return y if s==0 else -y
@@ -92,7 +89,7 @@ def R(b,w,k,s,d,a,e,p,q):
  X()
  if q>=40:return 0
  if d<=0:return Q(b,w,k,s,a,e,p)
- y=(b,w,k,s);t=T.get(y);z=None
+ y=b|w<<32|k<<64|s<<96;t=T.get(y);z=None
  if t and t[0]>=d and(t[1]==0 or t[1]==1 and t[2]>=e or t[1]==2 and t[2]<=a):return t[2]
  if t:z=t[3]
  v,c=G(b,w,k,s)
@@ -130,7 +127,7 @@ def C(b,w,k,s,q,lg):
  t=J(bm[0])
  return t if t in lg else lg[0]
 def post(p,y):
- q=r.Request(U+p,data=json.dumps(y).encode(),headers={"content-type":"application/json"})
+ q=r.Request(U+p,data=json.dumps(y).encode())
  try:
   with r.urlopen(q) as z:return json.load(z)
  except:return None

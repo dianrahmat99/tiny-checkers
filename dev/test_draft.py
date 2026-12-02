@@ -2,7 +2,7 @@ import os, sys, time
 os.environ["MAKEFUN_ENV_URL"] = "http://127.0.0.1:1/"
 sys.path.insert(0, '.')
 import importlib.util
-spec = importlib.util.spec_from_file_location("draft", "main_draft.py")
+spec = importlib.util.spec_from_file_location("draft", "../main.py")
 d = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(d)
 
