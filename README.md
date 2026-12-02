@@ -27,11 +27,13 @@ Entry for the [make.fun bounty](https://make.fun/bounty/tiny-checkers-01-run-202
 - Self-play: king 150 vs king 130 (same search) won 1, drew 9, lost 0 in
   10 games; king 160 the same 1/9/0. Fixed-depth-6 proxy of the house search:
   2 wins, 3 draws, 1 loss in 6 games, about 165 ms a move.
-- Graded locally with the kit (`grade-local --driver process`, practice
-  trial-0): Elo 1221, 2 wins, 18 draws, 4 losses, 645 plies to spare, trial
-  finished in 263.9 s of the 360 s clock, and the replay matched byte for
-  byte (deterministic). The earlier 12,000-node build scored Elo 1183
-  (2 wins, 16 draws, 6 losses) on the same trial.
+- Graded locally with the kit (`grade-local --driver process`): mean Elo 1198
+  over practice trials 0–2 (1241, 1194, 1158; 90% interval 1127–1268),
+  about 3.7 wins / 15.7 draws / 4.7 losses per 24-game trial, every trial
+  finished and its replay matched byte for byte (deterministic). Trial-0
+  alone scored Elo 1221 (2 wins, 18 draws, 4 losses, 645 plies to spare) in
+  263.9 s of the 360 s clock. The earlier 12,000-node build scored Elo 1183
+  on the same trial.
 
 ## License
 
