@@ -1,8 +1,8 @@
 # Tiny Checkers — 4,028-byte Python checkers engine: alpha-beta + transposition table + killers + history, iterative deepening to a fixed 14,000-node budget, capture quiescence, house-style piece-square eval, quiet-draw aware
 
 [![make.fun](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
-[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/crisdion3006/tiny-checkers/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
-[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/crisdion3006/tiny-checkers/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/dianrahmat99/tiny-checkers/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/dianrahmat99/tiny-checkers/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
 
 Entry for the [make.fun bounty](https://make.fun/bounty/tiny-checkers-01-run-20261201)
 "The strongest checkers engine in 4 KB of Python" (`tiny-checkers-01-run-20261201`).
